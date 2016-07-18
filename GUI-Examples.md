@@ -81,3 +81,102 @@ General Menu:
       }
       }}));
       }
+
+CheckBox:
+
+    var checked = false;
+      var button = new android.widget.CheckBox(ctx);
+      button.setText('Button');
+      button.setChecked(checked);
+      button.setOnClickListener(new android.view.View.OnClickListener({
+      onClick: function(viewarg){
+      if(!checked){
+      checked = true;
+      //Your Code Here...
+      }else{
+      checked = false;
+      //Your Code Here...
+      }
+      button.setChecked(checked);
+      }
+      }));
+      menuLayout.addView(button);
+
+TextView:
+
+    var textview = new android.widget.TextView(ctx);
+      textview.setTextSize(25);
+      textview.setText('I`m TextView!');
+      textview.setGravity(android.view.Gravity.CENTER);
+      menuLayout.addView(textview);
+
+Toggle:
+
+    var toggled = false;
+      var button = new android.widget.ToggleButton(ctx);
+      button.setText('Button');
+      button.setChecked(toggled);
+      button.setOnClickListener(new android.view.View.OnClickListener({
+      onClick: function(viewarg){
+      if(!toggled){
+      toggled = true;
+      //Your Code Here...
+      }else{
+      toggled = false;
+      //Your Code Here...
+      }
+      button.setChecked(toggled);
+      }
+      }));
+      menuLayout.addView(button);
+
+Switch:
+
+    var switched = false;
+      var button = new android.widget.Switch(ctx);
+      button.setText('Button');
+      button.setChecked(switched);
+      button.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener({
+      onCheckedChanged: function(){
+      if(!switched){
+      switched = true;
+      //Your Code Here...
+      }else{
+      switched = false;
+      //Your Code Here...
+      }
+      button.setChecked(switched);
+      }
+      }));
+      menuLayout.addView(button);
+
+SeekBar:
+
+    var sbpProgress = 0;
+      var sbp = new android.widget.SeekBar(ctx);
+      sbp.setMax(3);
+      sbp.setProgress(sbpProgress);
+      sbp.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener()
+      {
+      onStopTrackingTouch: function(view)
+      {
+      sbpProgress=sbp.getProgress();
+      if(sbpProgress==0)
+      {
+      //Your Code Here...(0/3)
+      }
+      if(sbpProgress==1)
+      {
+      //Your Code Here...(1/3)
+      }
+      if(sbpProgress==2)
+      {
+      //Your Code Here...(2/3)
+      }
+      if(sbpProgress==3)
+      {
+      //Your Code Here...(3/3)
+      }
+      }
+      });
+      menuLayout.addView(sbp);
